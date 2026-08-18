@@ -1,82 +1,250 @@
-🍽️ GrandTable OS — Restaurant Order Record and Analysis System
+# 🍽️ GrandTable OS – Restaurant Order Record & Analytics System
 
-A lightweight, web-based restaurant order management and sales analytics application built with **Python** and **Streamlit**. Instead of relying on a heavyweight commercial POS system or a traditional database server, it uses a simple **Excel workbook** as its data store — making it easy to set up, portable, and human-readable.
+**GrandTable OS** is a Streamlit-based restaurant order management and sales analytics application.
+It helps restaurant staff manage customer orders, track sales, analyze business performance, and generate downloadable reports from a single dashboard.
+📌 Project Overview
 
-This project was developed as part of a **BCA Industrial Training** at Guru Kashi University.
+GrandTable OS provides a simple and user-friendly interface for managing restaurant order records.
 
-Problem It Solves
+The application allows users to:
 
-Many small restaurants, dhabas, and cafes still record customer orders on paper or in loosely structured spreadsheets. This leads to:
+* Add new customer orders
+* View and filter existing orders
+* Search orders easily
+* Update order information
+* Delete order records
+* Track revenue and order performance
+* Analyze food categories and top-selling items
+* Generate daily and monthly reports
+* Export data into Excel and CSV formats
 
-- Manual, error-prone total calculations
-- Difficulty searching past orders
-- No easy way to answer business questions like *"which dish sells the most?"* or *"how is revenue trending?"*
+✨ Key Features
+📊 1. Dashboard
 
-GrandTable OS solves this by digitizing the order-taking process and automatically turning the data into actionable sales insights — without the cost and complexity of a full POS system.
+The dashboard provides a quick overview of restaurant performance.
 
-✨ Features
+It displays:
 
-- 📊 Dashboard– Real-time KPIs and charts (total revenue, total orders, average order value, top/lowest-selling items)
-- ➕ Add Order– Simple, validated form to record new orders
-- 📋 View Orders – Browse and filter all order records
-- 🔍 Search & Manage – Search, edit, or delete specific orders
-- 📈 Analytics – Category-wise, day-wise, month-wise, order-type-wise, and payment-mode-wise breakdowns
-- 📥 Reports & Downloads** – Generate day-wise/month-wise reports and export data as Excel or CSV
+* 💰 Total Revenue
+* 🧾 Total Orders
+* 📦 Total Items Sold
+* 💵 Average Order Value
+* 📅 Today's Revenue
+* ⭐ Highest Selling Item
+* 💰 Top Revenue Food
+* 📉 Lowest Selling Item
+
+It also includes interactive visualizations for understanding sales performance.
+
+➕ 2. Add Order
+
+Users can easily create a new restaurant order.
+
+Order details include:
+
+* Customer Name
+* Order Date
+* Food Category
+* Food Item
+* Quantity
+* Price Per Item
+* Order Type
+* Payment Mode
+* Total Amount
+
+The application automatically:
+
+* Generates an Order ID
+* Filters food items according to category
+* Fills the item price automatically
+* Calculates the total order amount
+* Validates the entered information before saving
+
+📋 3. View Orders
+
+Users can view all recorded restaurant orders in a structured table.
+
+Orders can be filtered by:
+
+* Food Category
+* Order Type
+* Payment Mode
+* Customer Name
+* Food Item
+
+This makes it easier to find and inspect specific records.
+
+🔍 4. Search & Manage Orders
+
+The system provides complete order management functionality.
+
+Users can:
+
+* 🔎 Search orders by Order ID
+* 🔎 Search by Customer Name
+* 🔎 Search by Food Item
+* ✏️ Update existing orders
+* 🗑️ Delete unwanted orders
+
+📈 5. Analytics
+
+The Analytics section provides deeper insights into restaurant sales.
+
+It includes:
+
+* Category-wise sales analysis
+* Revenue share by category
+* Monthly revenue trends
+* Order type analysis
+* Payment mode analysis
+* Top-selling food items
+
+Interactive charts make the data easier to understand.
+
+📑 6. Reports & Downloads
+
+Users can generate:
+
+* 📆 Daily Summary Reports
+* 🗓️ Monthly Summary Reports
+
+The complete order data can also be exported as:
+
+* 📊 Excel (`.xlsx`)
+* 📄 CSV (`.csv`)
+
+This makes the application useful for maintaining and sharing business records.
+
+🛠️ Technologies Used
+
+| Technology    | Purpose                               |
+| ------------- | ------------------------------------- |
+| 🐍 Python     | Application development               |
+| 🎈 Streamlit  | Web application interface             |
+| 🐼 Pandas     | Data processing and analysis          |
+| 📊 Plotly     | Interactive charts and visualizations |
+| 📗 Excel      | Data storage/report export            |
+| 📄 CSV        | Data export                           |
+| 🎨 Custom CSS | Application styling                   |
 
 
-🗂️ Order Data Fields
+🗂️ Project Structure
 
-Each order record stores:
-
-| Field | Description |
-| Order ID | Auto-generated |
-| Customer Name | Name of the customer |
-| Order Date | Date of the order |
-| Food Item | Item ordered |
-| Category | Starters / Main Course / Beverages / Desserts |
-| Quantity | Number of units ordered |
-| Unit Price | Price per unit |
-| Total Amount | Auto-calculated (Quantity × Unit Price) |
-| Order Type | Dine In / Take Away / Delivery |
-| Payment Mode | Cash / UPI / Card |
+text
+GrandTable-OS/
+│
+├── app.py
+├── database.py
+├── analysis.py
+├── utils.py
+├── requirements.txt
+├── README.md
+└── data/
+    └── orders.xlsx
 
 
-🛠️ Tech Stack
+ File Description
 
-- Python – Core programming language
-- Streamlit – Web application framework
-- Pandas– Data analysis and manipulation
-- Plotly – Interactive charts and visualizations
-- openpyxl/ xlsxwriter– Excel file read/write
+* **app.py** – Main Streamlit application
+* **database.py** – Handles order database operations
+* **analysis.py** – Performs sales calculations and analytics
+* **utils.py** – Contains validation, charts, styling and export functions
+* **requirements.txt** – Required Python libraries
+* **README.md** – Project documentation
 
+🚀 How to Run the Project
 
-💾 Data Storage
+1. Clone the Repository
 
-Instead of a relational database (like MySQL or SQLite), all order data is stored in a single Excel workbook (`restaurant_orders.xlsx`) inside the `data/` folder. This keeps the system:
+```bash
+git clone https://github.com/your-username/GrandTable-OS.git
+```
 
-- Free of external database server setup
-- Portable and easy to back up
-- Human-readable — can be opened directly in Excel
+2. Open the Project Folder
 
-> Best suited for a single small-to-medium restaurant outlet rather than a high-volume, multi-location chain.
+```bash
+cd GrandTable-OS
+```
 
+3. Install Required Libraries
 
-Install dependencies
+```bash
 pip install -r requirements.txt
+```
+ 4. Run the Streamlit Application
 
-Run the application
+```bash
 streamlit run app.py
+```
 
- 📂 Project Scope
+The application will open in your web browser.
 
-In scope:** Order creation, viewing, searching, filtering, updating, and deletion; automatic order ID/total calculation; KPI computation; category/daily/monthly/order-type/payment-mode analytics; Excel/CSV export.
+📊 Main Modules
 
-Out of scope:** User authentication/login, online payment gateway integration, multi-branch support, Kitchen Order Ticket (KOT) generation.
+Dashboard
 
-🎓 About This Project
+Provides an overview of restaurant sales and important KPIs.
 
-Developed as part of the six-week Industrial Training requirement of the **BCA programme**, this project provided hands-on experience with Python-based web development, Pandas-driven data analysis, and Plotly-based data visualization.
+Order Management
 
-📄 License
+Allows users to add, view, search, update and delete restaurant orders.
 
-This project is open source and available for educational use.
+Analytics
+
+Provides category-wise, monthly, order-type and payment-mode analysis.
+
+Reports
+
+Generates daily/monthly summaries and allows Excel/CSV downloads.
+
+💡 Use Cases
+
+GrandTable OS can be useful for:
+
+* 🍴 Small restaurants
+* ☕ Cafes
+* 🍕 Food outlets
+* 🧾 Order record management
+* 📊 Sales performance tracking
+* 📈 Business analytics practice
+
+🎯 Project Objective
+
+The main objective of GrandTable OS is to create a simple restaurant management system that combines **order management with data analysis and visualization**.
+
+The project demonstrates how Python, Streamlit, Pandas and Plotly can be used together to build an interactive business analytics application.
+
+🔮 Future Improvements
+
+Possible future improvements include:
+
+* 👤 User login and authentication
+* ☁️ Cloud database integration
+* 📱 Mobile-friendly interface
+* 📦 Inventory management
+* 👨‍🍳 Kitchen order tracking
+* 🧾 Invoice generation
+* 📧 Automated report sharing
+* ☁️ Online deployment
+
+👩‍💻 Author
+
+**Rimjhim Pandey**
+
+BCA Student | Aspiring Data Analyst
+
+Skills Used in This Project
+
+`Python` • `Pandas` • `Streamlit` • `Plotly` • `Data Analysis` • `Data Visualization` • `Excel`
+
+⭐ Project Highlights
+
+> **GrandTable OS is not just an order management system — it combines restaurant order records, sales analytics, interactive dashboards, and report generation in one application.**
+
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
+
+📌 Version
+
+**v1.0.0**
+
+**Built with Python + Streamlit**
